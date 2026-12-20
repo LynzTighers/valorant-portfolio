@@ -2,7 +2,7 @@ import { agent } from '../data/profile.js'
 import SectionHeader from './SectionHeader.jsx'
 
 export default function Contact() {
-  const { github, email, resume } = agent.links
+  const { github, linkedin, email, resume } = agent.links
 
   return (
     <section id="invite" className="section section--alt">
@@ -10,7 +10,8 @@ export default function Contact() {
 
       <div className="invite">
         <p className="invite__lead">
-          Open to internships, junior roles and interesting side quests. Send an invite and I'll queue up.
+          Open to internships, junior roles and interesting side quests: full-stack apps, creative IoT
+          projects and technology that solves real problems. Send an invite and I'll queue up.
         </p>
         <div className="invite__actions">
           {email && (
@@ -18,12 +19,17 @@ export default function Contact() {
               <span>Send Invite</span>
             </a>
           )}
-          <a
-            href={github}
-            target="_blank"
-            rel="noreferrer"
-            className={`btn ${email ? 'btn--ghost' : 'btn--primary'}`}
-          >
+          {linkedin && (
+            <a
+              href={linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className={`btn ${email ? 'btn--ghost' : 'btn--primary'}`}
+            >
+              <span>LinkedIn</span>
+            </a>
+          )}
+          <a href={github} target="_blank" rel="noreferrer" className="btn btn--ghost">
             <span>GitHub</span>
           </a>
           {resume && (
